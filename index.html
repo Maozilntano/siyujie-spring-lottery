@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#68231e">
+  <title>思愈界合香 · 新春抽券</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --red: #68231e;
+      --red-dark: #431916;
+      --red-bright: #a33a2e;
+      --paper: #f3e7cd;
+      --paper-deep: #e0c99e;
+      --ink: #392a20;
+      --gold: #c6a566;
+      --gold-light: #ead5a3;
+      --serif: "Songti SC", "Noto Serif CJK SC", "STSong", serif;
+      --sans: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100svh;
+      margin: 0;
+      color: var(--paper);
+      font-family: var(--sans);
+      background: var(--red);
+      background-image: radial-gradient(ellipse at 50% 36%, #934039 0, #762923 43%, #68231e 72%);
+      overflow-x: hidden;
+    }
+    body::before, body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; }
+    body::before { inset: 12px; border: 1px solid #d0b47766; }
+    body::after { inset: 19px; border: 1px solid #d0b47730; }
+    button { font: inherit; }
+    .page { position: relative; display: flex; min-height: 100svh; flex-direction: column; align-items: center; padding: max(22px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); }
+    header { width: 100%; max-width: 470px; display: flex; justify-content: space-between; align-items: center; color: var(--gold-light); font: 14px var(--serif); letter-spacing: .13em; }
+    .brand { font-size: 17px; }
+    .year { opacity: .76; font-size: 12px; letter-spacing: .08em; }
+    main { width: 100%; display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: flex-start; }
+    .heading { margin-top: 22px; text-align: center; }
+    h1 { margin: 0; color: var(--paper); font: 400 clamp(31px, 8vw, 42px)/1.2 var(--serif); letter-spacing: .2em; text-indent: .2em; text-shadow: 0 2px 12px #41130e55; }
+    .heading p { margin: 9px 0 0; color: #ebd9b8c9; font: 14px var(--serif); letter-spacing: .1em; }
+    .machine-wrap { position: relative; width: min(90vw, 390px); margin: 3px auto 0; transform-origin: 50% 68%; }
+    .machine { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 16px 18px #330f0c66); }
+    .machine-wrap.shaking { animation: shake .12s ease-in-out infinite alternate; }
+    .crank-hit { position: absolute; top: 69%; left: 50%; width: 31%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: transparent; transform: translate(-50%, -50%); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .crank-hit:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 4px; }
+    .crank-hit:disabled { cursor: wait; }
+    .crank-glint { position: absolute; inset: 12%; border: 1px solid #fff2; border-radius: 50%; opacity: 0; transition: opacity .2s; }
+    .crank-hit:hover .crank-glint, .crank-hit:focus-visible .crank-glint { opacity: 1; }
+    .action-hint { margin: -8px 0 3px; color: var(--gold-light); font: 14px var(--serif); letter-spacing: .18em; text-align: center; }
+    .action-hint span { display: inline-block; margin-right: 7px; font-size: 19px; vertical-align: -1px; }
+    .status { min-height: 20px; margin: 10px 0 0; color: #f0dfc0b8; text-align: center; font: 12px var(--serif); letter-spacing: .04em; }
+    .reopen-link { display: block; margin: 2px auto 0; padding: 7px 10px; border: 0; color: var(--gold-light); background: transparent; font: 13px var(--serif); letter-spacing: .08em; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+    .reopen-link[hidden] { display: none; }
+    .bottom-note { margin-top: auto; padding-top: 14px; color: #efd9b780; text-align: center; font: 11px/1.8 var(--serif); letter-spacing: .05em; }
+    .floor-rule { width: min(82%, 250px); height: 1px; margin-bottom: 11px; background: linear-gradient(90deg, transparent, #cfb27773, transparent); }
+    .capsule-flight { position: absolute; z-index: 2; top: 57%; left: 50%; width: 54px; height: 54px; border: 3px solid #f5dfb5; border-radius: 50%; box-shadow: inset 0 0 0 2px #fff8, 0 6px 14px #30100d77; opacity: 0; pointer-events: none; transform: translate(-50%, 0) scale(.2); }
+    .capsule-flight::after { content: ""; position: absolute; left: -3px; right: -3px; top: 48%; height: 3px; background: #f5dfb5; box-shadow: 0 1px 2px #4c251c; }
+    .capsule-flight.fly { animation: capsule-out .85s cubic-bezier(.17,.72,.35,1) forwards; }
+    @keyframes shake { from { transform: rotate(-2.4deg) translateX(-2px); } to { transform: rotate(2.4deg) translateX(2px); } }
+    @keyframes capsule-out { 0% { opacity: 0; transform: translate(-50%, 55px) scale(.25) rotate(0); } 32% { opacity: 1; } 76% { opacity: 1; transform: translate(-50%, -48px) scale(1.06) rotate(240deg); } 100% { opacity: 0; transform: translate(-50%, 14px) scale(.65) rotate(360deg); } }
+    dialog { width: min(400px, calc(100% - 30px)); max-height: calc(100% - 28px); overflow: auto; padding: 26px 22px 20px; border: 1px solid #745836; color: var(--ink); background: var(--paper); box-shadow: 0 18px 54px #210c0bb3; text-align: center; }
+    dialog::backdrop { background: #1d0c0bd9; }
+    .prize-heading { margin: 0 0 5px; color: var(--red); font: 400 24px var(--serif); letter-spacing: .12em; }
+    .prize-subtitle { margin: 0; color: #77614a; font: 13px var(--serif); }
+    .flip-card { display: block; width: min(240px, 68vw); aspect-ratio: 2 / 3; margin: 17px auto 12px; padding: 0; border: 0; background: transparent; perspective: 1000px; cursor: pointer; }
+    .flip-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .72s cubic-bezier(.2,.7,.25,1); }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip-face img { display: block; width: 100%; height: 100%; object-fit: contain; box-shadow: 0 7px 18px #31251d30; }
+    .flip-back { transform: rotateY(180deg); }
+    .coupon-code { margin: 9px 0 5px; color: var(--red-dark); font: 15px var(--serif); letter-spacing: .13em; }
+    .flip-help { min-height: 20px; margin: 5px 0 15px; color: #816c55; font: 12px var(--serif); }
+    .done-button { min-height: 44px; width: 100%; border: 1px solid var(--red); color: #fff5e3; background: var(--red); font: 15px var(--serif); letter-spacing: .16em; }
+    .again-note { display: none; margin: 10px 0 0; color: #806b54; font: 12px/1.7 var(--serif); }
+    .already-drawn .action-hint { color: #d3b57c; }
+    .already-drawn .status { color: #f0dfc0b8; }
+    @media (max-height: 760px) and (min-width: 701px) { .page { padding-top: 16px; } .heading { margin-top: 12px; } .machine-wrap { width: min(74vw, 345px); } }
+    @media (max-width: 700px) {
+      .page { padding-right: 27px; padding-left: 27px; }
+      header { max-width: 430px; }
+      .heading { margin-top: 27px; }
+      .machine-wrap { width: min(91vw, 390px); margin-top: 13px; }
+      .action-hint { margin-top: -2px; }
+      .bottom-note { padding-top: 10px; }
+    }
+    @media (max-height: 760px) and (max-width: 700px) { .heading { margin-top: 12px; } .machine-wrap { width: min(79vw, 330px); margin-top: 0; } .action-hint { margin-top: -7px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="page" id="page">
+    <header><span class="brand">思愈界合香</span><span class="year">2027 · 丁未新春</span></header>
+    <main>
+      <div class="heading">
+        <h1>新春抽券</h1>
+        <p>一缕合香，摇开新岁的好意</p>
+      </div>
+      <div class="machine-wrap" id="machineWrap">
+        <img class="machine" src="images/gachapon.webp" alt="装有四颗新春抽奖球的红漆扭蛋机">
+        <button class="crank-hit" id="drawButton" type="button" aria-label="转动扭蛋机手柄，抽取一张优惠券"><span class="crank-glint"></span></button>
+        <span class="capsule-flight" id="capsuleFlight" aria-hidden="true"></span>
+      </div>
+      <p class="action-hint"><span aria-hidden="true">⟳</span><span id="actionText">轻触铜钮，摇一颗好券</span></p>
+      <p class="status" id="status" aria-live="polite"></p>
+      <button class="reopen-link" id="reopenCoupon" type="button" hidden>查看已抽中的优惠券</button>
+    </main>
+    <footer class="bottom-note"><div class="floor-rule"></div><span id="bottomNote">四款好券 · 同一设备限抽一次</span></footer>
+  </div>
+  <dialog id="prizeDialog">
+    <h2 class="prize-heading" id="prizeHeading">恭喜抽中好券</h2>
+    <p class="prize-subtitle">愿这一缕香，伴你新岁常安</p>
+    <button class="flip-card" id="flipCoupon" type="button" aria-label="翻转优惠券查看背面活动介绍" aria-pressed="false">
+      <span class="flip-inner" id="flipInner">
+        <span class="flip-face"><img id="frontImage" alt="抽中的优惠券正面"></span>
+        <span class="flip-face flip-back"><img src="images/coupon-back.jpg" alt="优惠券背面的活动介绍与使用规则"></span>
+      </span>
+    </button>
+    <p class="coupon-code" id="couponCode"></p>
+    <p class="flip-help" id="flipHelp">点一下券面，翻看背面活动介绍</p>
+    <button class="done-button" id="doneButton" type="button">收好这张券</button>
+    <p class="again-note" id="againNote">本次抽券已记录在此设备，优惠券可以随时打开查看。</p>
+  </dialog>
+  <script>
+    (() => {
+      const prizes = [
+        { name: "85折", image: "images/discount-85.jpg", color: "#a43a32" },
+        { name: "88折", image: "images/discount-88.jpg", color: "#d2ad64" },
+        { name: "8折", image: "images/discount-80.jpg", color: "#557b60" },
+        { name: "20元券", image: "images/coupon-20.jpg", color: "#eee0c1" }
+      ];
+      const storageKey = "siyujie-spring-lottery-device-v2";
+      const page = document.getElementById("page");
+      const button = document.getElementById("drawButton");
+      const dialog = document.getElementById("prizeDialog");
+      const machine = document.getElementById("machineWrap");
+      const status = document.getElementById("status");
+      const reopenLink = document.getElementById("reopenCoupon");
+      let drawing = false;
+      let savedPrize = readStoredPrize();
+
+      if (savedPrize) {
+        document.getElementById("bottomNote").textContent = "本设备已参与 · 点击扭蛋机查看已抽中的优惠券";
+        page.classList.add("already-drawn");
+        button.setAttribute("aria-label", "查看已抽中的优惠券");
+        reopenLink.hidden = false;
+      }
+      button.addEventListener("click", () => savedPrize ? showPrize(savedPrize) : startDraw());
+      reopenLink.addEventListener("click", () => showPrize(savedPrize));
+
+      document.getElementById("flipCoupon").addEventListener("click", () => {
+        const flipped = document.getElementById("flipInner").classList.toggle("is-flipped");
+        document.getElementById("flipCoupon").setAttribute("aria-pressed", String(flipped));
+        document.getElementById("flipHelp").textContent = flipped ? "点一下券面，翻回正面" : "点一下券面，翻看背面活动介绍";
+      });
+      document.getElementById("doneButton").addEventListener("click", () => dialog.close());
+
+      function startDraw() {
+        if (drawing) return;
+        let existing;
+        try {
+          existing = localStorage.getItem(storageKey);
+        } catch {
+          status.textContent = "此浏览器无法保存参与状态，请退出隐私模式后重试。";
+          return;
+        }
+        if (existing) {
+          const saved = parseStoredPrize(existing);
+          if (!saved) {
+            status.textContent = "抽奖记录无法读取，请联系活动主理人。";
+            return;
+          }
+          savedPrize = saved;
+          page.classList.add("already-drawn");
+          document.getElementById("bottomNote").textContent = "本设备已参与 · 点击扭蛋机查看已抽中的优惠券";
+          button.setAttribute("aria-label", "查看已抽中的优惠券");
+          reopenLink.hidden = false;
+          showPrize(saved);
+          return;
+        }
+
+        drawing = true;
+        button.disabled = true;
+        document.getElementById("actionText").textContent = "好运正在摇出来…";
+        status.textContent = "摇一摇，等一颗新春好彩头。";
+        machine.classList.add("shaking");
+
+        const prize = prizes[Math.floor(Math.random() * prizes.length)];
+        const result = { name: prize.name, image: prize.image, code: `SYJ27-${randomCode()}` };
+        window.setTimeout(() => {
+          machine.classList.remove("shaking");
+          const capsule = document.getElementById("capsuleFlight");
+          capsule.style.background = `radial-gradient(circle at 34% 28%, #fff8, transparent 28%), ${prize.color}`;
+          capsule.classList.remove("fly");
+          void capsule.offsetWidth;
+          capsule.classList.add("fly");
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(result));
+          } catch {
+            status.textContent = "暂时无法保存抽奖结果，请退出隐私模式后重试。";
+            button.disabled = false;
+            drawing = false;
+            return;
+          }
+          savedPrize = result;
+          page.classList.add("already-drawn");
+          document.getElementById("bottomNote").textContent = "本设备已参与 · 点击扭蛋机查看已抽中的优惠券";
+          button.setAttribute("aria-label", "查看已抽中的优惠券");
+          button.disabled = false;
+          reopenLink.hidden = false;
+          status.textContent = "好彩头已经开出，点开看看你的新春好券。";
+          document.getElementById("actionText").textContent = "点扭蛋机，重看你的优惠券";
+          window.setTimeout(() => showPrize(result), 380);
+          drawing = false;
+        }, 1750);
+      }
+
+      function showPrize(result) {
+        if (!result) return;
+        machine.classList.remove("shaking");
+        const front = document.getElementById("frontImage");
+        front.src = result.image;
+        front.alt = `抽中的${result.name}新春优惠券正面`;
+        document.getElementById("prizeHeading").textContent = `恭喜抽中${result.name}`;
+        document.getElementById("couponCode").textContent = `券码  ${result.code}`;
+        document.getElementById("flipInner").classList.remove("is-flipped");
+        document.getElementById("flipCoupon").setAttribute("aria-pressed", "false");
+        document.getElementById("flipHelp").textContent = "点一下券面，翻看背面活动介绍";
+        document.getElementById("againNote").style.display = "block";
+        if (!dialog.open) dialog.showModal();
+      }
+
+      function readStoredPrize() {
+        try {
+          const value = localStorage.getItem(storageKey);
+          return value ? parseStoredPrize(value) : null;
+        } catch {
+          status.textContent = "此浏览器暂不能保存抽奖状态，请退出隐私模式后重试。";
+          return null;
+        }
+      }
+
+      function parseStoredPrize(value) {
+        try {
+          const result = JSON.parse(value);
+          const validPrize = prizes.find((prize) => prize.name === result.name && prize.image === result.image);
+          return validPrize && /^SYJ27-[A-F0-9]{8}$/.test(result.code) ? { ...validPrize, code: result.code } : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function randomCode() {
+        if (window.crypto && window.crypto.getRandomValues) {
+          const bytes = new Uint8Array(4);
+          window.crypto.getRandomValues(bytes);
+          return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
+        }
+        return Math.floor(Math.random() * 0x100000000).toString(16).padStart(8, "0").toUpperCase();
+      }
+    })();
+  </script>
+</body>
+</html>
